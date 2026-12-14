@@ -77,7 +77,7 @@
     }
 
     .panel-header {
-      padding: 14px 16px 11px;
+      padding: 11px 14px 9px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-panel);
     }
@@ -90,10 +90,10 @@
     }
 
     .panel-header h1 {
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 800;
       margin: 0;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       display: flex;
       align-items: center;
@@ -103,7 +103,7 @@
 
     .brand-badge {
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 2px;
@@ -113,11 +113,11 @@
     }
 
     .panel-header .subtitle {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      margin-top: 4px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 3px;
       font-family: var(--mono);
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
     }
 
     /* 頂層通道切換器 (ASCII vs 半色調) */
@@ -125,9 +125,10 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      padding: 9px 12px;
-      background: var(--bg-app);
+      padding: 8px 12px;
+      background: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
     }
 
     .mode-btn {
@@ -538,6 +539,32 @@
       box-shadow: 0 0 0 transparent;
     }
 
+    .btn-dark {
+      background: var(--chassis-dark);
+      color: #f4f2ec;
+      border: 1px solid #111110;
+      box-shadow: 0 2px 0 #000000;
+    }
+
+    .btn-dark:active,
+    .btn-dark.is-pressed {
+      transform: translateY(1.5px);
+      box-shadow: 0 0 0 transparent;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      font-weight: 600;
+    }
+
+    .btn-ghost:active,
+    .btn-ghost.is-pressed {
+      transform: translateY(1px);
+    }
+
     .btn-sm {
       padding: 6px 8px;
       font-size: 0.72rem;
@@ -580,12 +607,46 @@
     }
 
     .panel-footer {
-      padding: 10px 12px;
+      padding: 10px 12px 12px;
       border-top: 1px solid var(--border);
-      background: var(--bg-panel);
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .footer-util-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-util-row select {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+
+    .footer-util-row .btn-ghost {
+      width: auto;
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      font-size: 0.71rem;
+      white-space: nowrap;
+    }
+
+    .footer-cta-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+    }
+
+    .footer-cta-row .btn {
+      padding: 9px 10px;
+      font-size: 0.79rem;
+      letter-spacing: 0.02em;
     }
 
     /* ===== 右側主畫布顯示艙 ===== */
@@ -608,46 +669,49 @@
     }
 
     .topbar {
-      padding: 10px 18px;
+      padding: 7px 16px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-panel);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      min-height: 44px;
     }
 
     .status-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      font-size: 0.74rem;
+      gap: 6px;
+      font-size: 0.71rem;
       color: var(--text-dim);
     }
 
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
+      gap: 5px;
+      background: rgba(244, 242, 236, 0.72);
+      border: 1px solid rgba(198, 194, 182, 0.85);
+      padding: 2px 8px;
       border-radius: 2px;
-      font-size: 0.72rem;
-      color: var(--text);
+      font-size: 0.69rem;
+      color: var(--text-dim);
       font-weight: 600;
+      height: 24px;
     }
 
     .chip-mono {
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
+      color: var(--text);
     }
 
     .bg-swatch {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 2px;
       border: 1px solid rgba(0, 0, 0, 0.35);
       display: inline-block;
@@ -656,32 +720,51 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+    }
+
+    .topbar-actions select {
+      height: 28px;
+      padding: 3px 8px;
+      font-size: 0.71rem;
     }
 
     .topbar-actions .btn {
       width: auto;
-      padding: 6px 11px;
-      font-size: 0.73rem;
+      height: 28px;
+      padding: 0 10px;
+      font-size: 0.71rem;
+      box-shadow: 0 1px 0 #b5b1a5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .stage {
       flex: 1 1 auto;
-      overflow: auto;
+      position: relative;
+      overflow: hidden;
       padding: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    .stage.tool-hand, .stage.tool-hand * { cursor: grab !important; }
+    .stage.is-panning, .stage.is-panning * { cursor: grabbing !important; user-select: none !important; }
+    .stage.tool-zoom, .stage.tool-zoom * { cursor: zoom-in !important; }
+    .stage.tool-zoom-out, .stage.tool-zoom-out * { cursor: zoom-out !important; }
+    .stage.is-scrub-zoom, .stage.is-scrub-zoom * { cursor: ew-resize !important; user-select: none !important; }
+
     .canvas-frame {
+      position: absolute;
       background: #232321;
       border: 2px solid #1a1a18;
       border-radius: 6px;
       padding: 10px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      max-width: 100%;
-      max-height: 100%;
+      max-width: none;
+      max-height: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -691,14 +774,14 @@
     .canvas-stage-wrap {
       position: relative;
       display: inline-flex;
-      max-width: 100%;
-      max-height: 100%;
+      overflow: hidden;
       user-select: none;
     }
 
     .orig-compare-canvas {
       position: absolute;
-      inset: 0;
+      left: 0;
+      top: 0;
       width: 100%;
       height: 100%;
       border-radius: 2px;
@@ -710,7 +793,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: var(--split, 50%);
+      left: var(--split-x, var(--split, 50%));
       width: 2px;
       background: var(--accent);
       box-shadow: 0 0 8px rgba(255, 77, 0, 0.7);
@@ -771,24 +854,36 @@
     .floating-left-bar {
       position: absolute;
       bottom: 16px;
-      left: 18px;
+      left: 16px;
       z-index: 50;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .floating-center-dock {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 52;
+      display: inline-flex;
+      align-items: center;
     }
 
     .floating-opt-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 11px;
+      gap: 6px;
+      padding: 6px 10px;
       border-radius: var(--radius);
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hover);
-      box-shadow: 0 2px 0 #b5b1a5;
-      font-size: 0.75rem;
+      background: rgba(236, 234, 226, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
@@ -796,19 +891,73 @@
       transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease;
     }
 
-    
-
     .floating-opt-pill:active {
-      transform: translateY(1.5px);
-      box-shadow: 0 0 0 transparent;
+      transform: translateY(1px);
     }
 
     .floating-opt-pill input[type="checkbox"] {
       accent-color: var(--accent);
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       margin: 0;
       cursor: pointer;
+    }
+
+    /* 中央深色硬體膠囊：Illustrator 畫布導覽與縮放 HUD */
+    .nav-hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      background: rgba(30, 30, 28, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #f4f2ec;
+      user-select: none;
+    }
+
+    .nav-hud-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #d6d3c8;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      line-height: 1;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .nav-hud-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-hud-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .nav-hud-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 3px;
+    }
+
+    .nav-zoom-val {
+      min-width: 46px;
+      text-align: center;
+      color: #ffffff;
     }
 
     .mini-zoom-select {
@@ -921,7 +1070,8 @@
       border-radius: 2px;
       isolation: isolate;
       pointer-events: none;
-      text-rendering: optimizeSpeed;
+      text-rendering: geometricPrecision;
+      shape-rendering: geometricPrecision;
     }
 
     canvas#asciiCanvas {
@@ -947,17 +1097,19 @@
     .floating-output-opt {
       position: fixed;
       bottom: 16px;
-      right: 18px;
+      right: 16px;
       z-index: 50;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 11px;
+      gap: 6px;
+      padding: 6px 10px;
       border-radius: var(--radius);
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hover);
-      box-shadow: 0 2px 0 #b5b1a5;
-      font-size: 0.75rem;
+      background: rgba(236, 234, 226, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
@@ -965,17 +1117,14 @@
       transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease;
     }
 
-    
-
     .floating-output-opt:active {
-      transform: translateY(1.5px);
-      box-shadow: 0 0 0 transparent;
+      transform: translateY(1px);
     }
 
     .floating-output-opt input[type="checkbox"] {
       accent-color: var(--accent);
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       margin: 0;
       cursor: pointer;
     }
@@ -1027,9 +1176,17 @@
       .btn:hover {
       background: var(--accent-hover);
     }
+      .btn-dark:hover {
+      background: #111110;
+    }
       .btn-secondary:hover {
       border-color: var(--text);
       background: #ffffff;
+    }
+      .btn-ghost:hover {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text);
     }
       .floating-opt-pill:hover {
       border-color: var(--text);
@@ -1102,12 +1259,12 @@
       .mode-switcher, .tabs { flex: none; }
       .panel-footer {
         flex: none;
-        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
         gap: 6px;
         padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
       }
-      .panel-footer #exportRes { grid-column: auto !important; font-size: 13px !important; padding: 4px 6px; }
-      .panel-footer .btn { padding: 6px 4px; font-size: 0.76rem; }
+      .panel-footer #exportRes { font-size: 13px !important; padding: 4px 6px; }
+      .panel-footer .btn { padding: 7px 6px; font-size: 0.76rem; }
+      .floating-center-dock { display: none; }
       .floating-opt-pill, .floating-output-opt { min-height: 38px; padding: 6px 10px; font-size: 0.74rem; }
       .topbar { flex-wrap: nowrap; overflow-x: auto; padding: 6px 10px; gap: 8px; scrollbar-width: none; padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
       .topbar::-webkit-scrollbar { display: none; }
@@ -1168,18 +1325,8 @@
     <div class="panel-scroll">
       <!-- 分頁 1：基礎網格與字元 -->
       <div class="tab-pane active" id="pane-base">
-        <div class="card">
-          <div class="card-title">一鍵風格實驗</div>
-          <div class="preset-grid">
-            <button type="button" class="btn btn-secondary btn-sm" data-scene="stack3d">3D 堆疊浮雕</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-scene="classic3d">冷暖雙色立體</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-scene="cyber">賽博霓虹發光</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-scene="retroCrt">復古 CRT 終端</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">輸入影像</div>
+        <div class="card card-highlight">
+          <div class="card-title">01 · 輸入影像</div>
           <div id="dropzone" class="dropzone">
             拖曳圖片到此，或點擊選擇檔案<br />
             <span style="font-size: 0.7rem; color: var(--muted);">支援 PNG / JPG / WebP</span>
@@ -1188,6 +1335,16 @@
           <div class="preset-grid">
             <button type="button" id="demoBtn" class="btn btn-secondary btn-sm">光影雙球示範</button>
             <button type="button" id="demoTorusBtn" class="btn btn-secondary btn-sm">立體環面示範</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">02 · 一鍵風格實驗</div>
+          <div class="preset-grid">
+            <button type="button" class="btn btn-secondary btn-sm" data-scene="stack3d">3D 堆疊浮雕</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-scene="classic3d">冷暖雙色立體</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-scene="cyber">賽博霓虹發光</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-scene="retroCrt">復古 CRT 終端</button>
           </div>
         </div>
 
@@ -1528,20 +1685,8 @@
 
       <!-- 半色調分頁 1：網點幾何與風格 -->
       <div class="tab-pane" id="pane-ht-dots">
-        <div class="card">
-          <div class="card-title">一鍵半色調風格</div>
-          <div class="preset-grid">
-            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="cmyk">CMYK 彩印海報</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="newspaper">復古報紙 45°</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="popart">美式漫畫 Pop</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="screenprint">網版印刷 22.5°</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="risograph">孔版印刷 Riso</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="linescreen">平行線條網屏</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">輸入影像</div>
+        <div class="card card-highlight">
+          <div class="card-title">01 · 輸入影像</div>
           <div id="htDropzone" class="dropzone">
             拖曳圖片到此，或點擊選擇檔案<br />
             <span style="font-size: 0.7rem; color: var(--muted);">支援 PNG / JPG / WebP</span>
@@ -1549,6 +1694,18 @@
           <div class="preset-grid">
             <button type="button" id="htDemoBtn" class="btn btn-secondary btn-sm">光影雙球示範</button>
             <button type="button" id="htDemoTorusBtn" class="btn btn-secondary btn-sm">立體環面示範</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">02 · 一鍵半色調風格</div>
+          <div class="preset-grid">
+            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="cmyk">CMYK 彩印海報</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="newspaper">復古報紙 45°</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="popart">美式漫畫 Pop</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="screenprint">網版印刷 22.5°</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="risograph">孔版印刷 Riso</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ht-preset="linescreen">平行線條網屏</button>
           </div>
         </div>
 
@@ -1761,18 +1918,22 @@
     </div>
 
     <div class="panel-footer">
-      <select id="exportRes" class="mono-input" style="grid-column: 1 / -1;" title="PNG 匯出解析度（以長邊計算）">
-        <option value="1x">PNG 解析度：1× 原尺寸</option>
-        <option value="2x" selected>PNG 解析度：2× 高解析</option>
-        <option value="1920">PNG 解析度：Full HD · 長邊 1920</option>
-        <option value="2560">PNG 解析度：2K QHD · 長邊 2560</option>
-        <option value="3840">PNG 解析度：4K UHD · 長邊 3840</option>
-        <option value="5120">PNG 解析度：5K · 長邊 5120</option>
-        <option value="7680">PNG 解析度：8K UHD · 長邊 7680</option>
-      </select>
-      <button type="button" id="resetBtn" class="btn btn-secondary">重設預設值</button>
-      <button type="button" id="exportBtn" class="btn">匯出 PNG</button>
-      <button type="button" id="exportSvgBtn" class="btn btn-secondary">匯出 SVG</button>
+      <div class="footer-util-row">
+        <select id="exportRes" class="mono-input" title="PNG 匯出解析度（以長邊計算）">
+          <option value="1x">PNG：1× 原尺寸</option>
+          <option value="2x" selected>PNG：2× 高解析</option>
+          <option value="1920">PNG：Full HD · 1920</option>
+          <option value="2560">PNG：2K QHD · 2560</option>
+          <option value="3840">PNG：4K UHD · 3840</option>
+          <option value="5120">PNG：5K · 5120</option>
+          <option value="7680">PNG：8K UHD · 7680</option>
+        </select>
+        <button type="button" id="resetBtn" class="btn btn-ghost" title="重設目前模式的所有參數">重設</button>
+      </div>
+      <div class="footer-cta-row">
+        <button type="button" id="exportBtn" class="btn">匯出 PNG</button>
+        <button type="button" id="exportSvgBtn" class="btn btn-dark">匯出 SVG</button>
+      </div>
     </div>
   </aside>
 
@@ -1782,10 +1943,10 @@
         <span class="chip chip-mono" id="gridBadge">220 × 80 字元</span>
         <span class="chip chip-mono" id="inkBadge" title="預估油墨／字元面積覆蓋率">覆蓋率 --%</span>
         <span class="chip">背景 <span class="bg-swatch" id="bgSwatch"></span><span class="chip-mono" id="bgHexLabel">#0a0d12</span></span>
-        <span class="chip" id="stackBadge" style="border-color: rgba(255, 77, 0, 0.45); color: var(--accent);">字元堆疊：3D 擠出 4 層</span>
+        <span class="chip" id="stackBadge" style="border-color: rgba(255, 77, 0, 0.35); color: var(--accent); background: var(--accent-soft);">字元堆疊：3D 擠出 4 層</span>
       </div>
       <div class="topbar-actions">
-        <select id="aspectCrop" style="width: auto; padding: 5px 8px; font-size: 0.73rem; font-family: var(--mono);" title="置中裁切畫布比例">
+        <select id="aspectCrop" style="width: auto; font-family: var(--mono);" title="置中裁切畫布比例">
           <option value="source" selected>比例：原圖</option>
           <option value="1:1">1:1 正方</option>
           <option value="4:5">4:5 直式</option>
@@ -1794,16 +1955,16 @@
           <option value="16:9">16:9 寬幕</option>
           <option value="3:2">3:2 相機</option>
         </select>
-        <button type="button" id="fitBtn" class="btn btn-secondary">切換 100% / 適應視窗</button>
-        <button type="button" id="copyTextBtn" class="btn btn-secondary">複製純文字 ASCII</button>
+        <button type="button" id="fitBtn" class="btn btn-secondary" title="切換 100% 實際尺寸 / 適應視窗">適應 / 100%</button>
+        <button type="button" id="copyTextBtn" class="btn btn-secondary" title="複製純文字 ASCII 到剪貼簿">複製純文字</button>
       </div>
     </div>
 
     <div class="stage">
       <div class="canvas-frame" id="canvasFrame">
         <div class="canvas-stage-wrap" id="canvasStageWrap">
-          <canvas id="asciiCanvas"></canvas>
-          <svg id="outputSvg" class="fit-mode" xmlns="http://www.w3.org/2000/svg" style="display: none;"></svg>
+          <canvas id="asciiCanvas" style="display: none;"></canvas>
+          <svg id="outputSvg" class="fit-mode" xmlns="http://www.w3.org/2000/svg"></svg>
           <canvas id="origCompareCanvas" class="orig-compare-canvas" hidden></canvas>
           <div id="compareDivider" class="compare-divider" hidden>
             <div class="compare-handle">◀ ▶</div>
@@ -1821,7 +1982,7 @@
         <span>比對原圖</span>
       </label>
       <div class="floating-opt-pill" title="開啟後移動滑鼠到畫布上即可放大檢視細節">
-        <label style="display: inline-flex; align-items: center; gap: 7px; cursor: pointer;">
+        <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
           <input type="checkbox" id="magnifierToggle" />
           <span>放大鏡</span>
         </label>
@@ -1830,6 +1991,17 @@
           <option value="3" selected>3×</option>
           <option value="5">5×</option>
         </select>
+      </div>
+    </div>
+
+    <div class="floating-center-dock">
+      <div class="nav-hud-pill" title="Illustrator 畫布操作：Alt/Option+滾輪縮放、滾輪上下平移、Shift+滾輪左右平移、空白鍵+拖曳平移、Z 拖曳縮放、Cmd/Ctrl+0 適應視窗、Cmd/Ctrl+1 100%">
+        <button type="button" id="navHandBtn" class="nav-hud-btn" title="抓手平移工具 (H 或按住空白鍵)">H</button>
+        <button type="button" id="navZoomBtn" class="nav-hud-btn" title="縮放工具 (Z：點擊放大 / Alt+點擊縮小 / 左右拖曳即時縮放)">Z</button>
+        <span class="nav-hud-sep"></span>
+        <button type="button" id="navZoomOutBtn" class="nav-hud-btn" title="縮小 (Cmd/Ctrl + -)">−</button>
+        <button type="button" id="navZoomValBtn" class="nav-hud-btn nav-zoom-val" title="點擊重設為適應視窗 (Cmd/Ctrl + 0)">100%</button>
+        <button type="button" id="navZoomInBtn" class="nav-hud-btn" title="放大 (Cmd/Ctrl + +)">+</button>
       </div>
     </div>
   </main>
@@ -2279,14 +2451,8 @@
       }
       const isTransparent = els.transparentBg && els.transparentBg.checked;
       els.magnifierLens.classList.toggle("transparent-preview", isTransparent);
-      const asciiLens = appMode === "ascii";
-      els.magnifierCanvas.style.display = asciiLens ? "block" : "none";
-      els.magnifierSvg.style.display = asciiLens ? "none" : "block";
-      if (asciiLens) {
-        // ASCII 放大鏡改由 Canvas 直接重繪，不再以 <use> 複製整個場景
-        if (magBuiltKey) { els.magnifierSvg.innerHTML = ""; magBuiltKey = ""; }
-        return;
-      }
+      els.magnifierCanvas.style.display = "none";
+      els.magnifierSvg.style.display = "block";
       const showOrig = els.compareToggle && els.compareToggle.checked && !!lastOrigDataUrl;
       const key = `${showOrig ? compareKey : "none"}|${vbW}x${vbH}`;
       if (key !== magBuiltKey) {
@@ -2339,7 +2505,7 @@
         lastOrigDataUrl = "";
       }
       // PNG 編碼很貴：只在放大鏡開啟且不在拖曳滑桿時進行
-      if (appMode === "halftone" && els.magnifierToggle && els.magnifierToggle.checked && !lastOrigDataUrl && !isInteractiveDrag) {
+      if (els.magnifierToggle && els.magnifierToggle.checked && !lastOrigDataUrl && !isInteractiveDrag) {
         lastOrigDataUrl = orig.toDataURL("image/png");
       }
       els.canvasStageWrap.style.setProperty("--split", `${compareSplitPct}%`);
@@ -3270,14 +3436,13 @@
     }
 
     function displayEl() {
-      return appMode === "ascii" ? els.asciiCanvas : els.outputSvg;
+      return els.outputSvg;
     }
 
     function applyDisplayMode() {
-      const isAscii = appMode === "ascii";
-      els.asciiCanvas.style.display = isAscii ? "block" : "none";
-      els.outputSvg.style.display = isAscii ? "none" : "block";
-      if (!isAscii) applyFitToSvg();
+      els.asciiCanvas.style.display = "none";
+      els.outputSvg.style.display = "block";
+      applyFitToSvg();
     }
 
     // 「適應視窗」以實際可用的畫布區尺寸計算（原本寫死 100vh - 130px，在手機上下分割版面會超出畫布區）
@@ -3290,49 +3455,26 @@
       return { w: Math.max(40, w), h: Math.max(40, h) };
     }
     function applyFitToSvg() {
-      const svg = els.outputSvg;
-      if (svg.classList.contains("fit-mode")) {
-        const box = stageFitBox();
-        svg.style.maxWidth = `${Math.floor(box.w)}px`;
-        svg.style.maxHeight = `${Math.floor(box.h)}px`;
-      } else { svg.style.maxWidth = ""; svg.style.maxHeight = ""; }
+      if (typeof applyView === "function") {
+        applyView();
+      } else {
+        const svg = els.outputSvg;
+        if (svg.classList.contains("fit-mode")) {
+          const box = stageFitBox();
+          svg.style.maxWidth = `${Math.floor(box.w)}px`;
+          svg.style.maxHeight = `${Math.floor(box.h)}px`;
+        } else { svg.style.maxWidth = ""; svg.style.maxHeight = ""; }
+      }
     }
     function applyAsciiCanvasSizing() {
-      const c = els.asciiCanvas;
-      const fit = els.outputSvg.classList.contains("fit-mode");
       applyFitToSvg();
-      if (fit) {
-        const box = stageFitBox();
-        c.style.width = "auto";
-        c.style.height = "auto";
-        c.style.maxWidth = `${Math.floor(Math.min(box.w, svgWidth))}px`;
-        c.style.maxHeight = `${Math.floor(Math.min(box.h, svgHeight))}px`;
-      } else {
-        c.style.width = `${svgWidth}px`;
-        c.style.height = `${svgHeight}px`;
-        c.style.maxWidth = "none";
-        c.style.maxHeight = "none";
-      }
     }
 
     function drawAsciiPreview() {
       if (!asciiScene) return;
       applyDisplayMode();
-      const c = els.asciiCanvas;
-      // 拖曳中用 1× 解析度，放開後依螢幕 DPR（上限 2×）重繪
-      const dpr = isInteractiveDrag ? 1 : Math.min(2, window.devicePixelRatio || 1);
-      const bw = Math.round(asciiScene.w * dpr);
-      const bh = Math.round(asciiScene.h * dpr);
-      if (c.width !== bw || c.height !== bh) {
-        c.width = bw;
-        c.height = bh;
-      }
-      applyAsciiCanvasSizing();
-      const ctx = c.getContext("2d");
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, bw, bh);
-      ctx.setTransform(bw / asciiScene.w, 0, 0, bh / asciiScene.h, 0, 0);
-      drawAsciiScene(ctx, asciiScene);
+      ensureOutputSvg();
+      applyFitToSvg();
       // 放大鏡停在畫面上時同步刷新
       if (els.magnifierToggle.checked && magLastEvent && !magRaf) magRaf = requestAnimationFrame(flushMagnifierMove);
     }
@@ -3393,45 +3535,6 @@
       asciiSvgDirty = false;
     }
 
-    // ASCII 放大鏡：直接以向量資料重繪鏡頭範圍內的字元（清晰且只畫可見的少量字元）
-    function drawAsciiLens(sx, sy, sw, sh) {
-      const c = els.magnifierCanvas;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const size = Math.round(176 * dpr);
-      if (c.width !== size || c.height !== size) {
-        c.width = size;
-        c.height = size;
-      }
-      const ctx = c.getContext("2d");
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, size, size);
-      if (!asciiScene) return;
-      const k = size / sw;
-      ctx.setTransform(k, 0, 0, size / sh, -sx * k, -sy * (size / sh));
-      const region = { x0: sx, y0: sy, x1: sx + sw, y1: sy + sh };
-      drawAsciiScene(ctx, asciiScene, region, false);
-      if (els.compareToggle.checked && currentImg) {
-        const splitX = (compareSplitPct / 100) * vbW;
-        if (splitX > sx) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, 0, splitX, vbH);
-          ctx.clip();
-          if (asciiScene.bgHex) {
-            ctx.fillStyle = asciiScene.bgHex;
-            ctx.fillRect(sx, sy, Math.min(sw, splitX - sx), sh);
-          }
-          ctx.drawImage(els.origCompareCanvas, 0, 0, vbW, vbH);
-          ctx.restore();
-        }
-        ctx.strokeStyle = "#ff4d00";
-        ctx.lineWidth = 2 / k;
-        ctx.beginPath();
-        ctx.moveTo(splitX, sy);
-        ctx.lineTo(splitX, sy + sh);
-        ctx.stroke();
-      }
-    }
 
     // 動畫迴圈：呼吸燈與色相循環共用單一迴圈，限制 ~20 fps 並以實際經過時間推進，
     // 避免每一幀都整張重建 SVG 造成主執行緒塞死（原本 60 fps 全量重繪）。
@@ -3865,6 +3968,7 @@
       svgParts.push(`</g>`);
       svg.innerHTML = svgParts.join("");
       svg.style.filter = "";
+      applyFitToSvg();
       if (els.inkBadge) {
         const inkPct = (totalInkArea / Math.max(1, outW * outH)) * 100;
         els.inkBadge.textContent = colorMode === "cmyk"
@@ -4326,11 +4430,16 @@
       }
     });
 
-    // 匯出 SVG 向量檔
+    // 匯出 SVG 向量檔（永遠輸出完整未裁切的原始 viewBox）
     els.exportSvgBtn.addEventListener("click", () => {
       ensureOutputSvg();
+      const clone = els.outputSvg.cloneNode(true);
+      clone.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
+      clone.setAttribute("width", svgWidth);
+      clone.setAttribute("height", svgHeight);
+      clone.removeAttribute("style");
       const serializer = new XMLSerializer();
-      const svgStr = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(els.outputSvg);
+      const svgStr = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(clone);
       const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -4434,8 +4543,10 @@
 
         // 半色調：把 SVG 的固有尺寸設為目標解析度再點陣化，網點保持向量銳利
         const clone = els.outputSvg.cloneNode(true);
+        clone.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
         clone.setAttribute("width", outW);
         clone.setAttribute("height", outH);
+        clone.removeAttribute("style");
         clone.style.display = "block";
         const svgStr = new XMLSerializer().serializeToString(clone);
         const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
@@ -4529,11 +4640,21 @@
 
     let isDraggingSplit = false;
     const updateSplitFromClientX = (clientX) => {
-      const rect = els.canvasStageWrap.getBoundingClientRect();
-      if (rect.width <= 0) return;
-      const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      let artLeft, artWidth;
+      if (typeof viewMetrics !== "undefined" && viewMetrics && viewMetrics.fullW > 0) {
+        const sr = stageEl.getBoundingClientRect();
+        artLeft = sr.left + viewMetrics.artL;
+        artWidth = viewMetrics.fullW;
+      } else {
+        const rect = els.canvasStageWrap.getBoundingClientRect();
+        artLeft = rect.left;
+        artWidth = rect.width;
+      }
+      if (artWidth <= 0) return;
+      const pct = Math.max(0, Math.min(100, ((clientX - artLeft) / artWidth) * 100));
       compareSplitPct = pct;
       els.canvasStageWrap.style.setProperty("--split", `${pct}%`);
+      if (typeof syncSplitVisual === "function") syncSplitVisual();
       updateMagnifierSplit();
     };
 
@@ -4615,9 +4736,7 @@
       const rect = cachedSvgRect || (cachedSvgRect = displayEl().getBoundingClientRect());
       if (!rect || rect.width <= 0 || rect.height <= 0) return;
 
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      if (mx < 0 || my < 0 || mx > rect.width || my > rect.height) {
+      if (e.clientX < rect.left || e.clientY < rect.top || e.clientX > rect.right || e.clientY > rect.bottom) {
         els.magnifierLens.hidden = true;
         return;
       }
@@ -4631,19 +4750,23 @@
       els.magnifierLens.style.transform = `translate3d(${(e.clientX - lensSize * 0.5).toFixed(1)}px, ${lensY.toFixed(1)}px, 0)`;
       els.magnifierBadge.textContent = `${zoom}×`;
 
-      const scaleX = vbW / rect.width;
-      const scaleY = vbH / rect.height;
-      const cx = mx * scaleX;
-      const cy = my * scaleY;
+      let artLeft = rect.left, artTop = rect.top, artW = rect.width, artH = rect.height;
+      if (typeof viewMetrics !== "undefined" && viewMetrics && viewMetrics.fullW > 0) {
+        const sr = stageEl.getBoundingClientRect();
+        artLeft = sr.left + viewMetrics.artL;
+        artTop = sr.top + viewMetrics.artT;
+        artW = viewMetrics.fullW;
+        artH = viewMetrics.fullH;
+      }
+      const scaleX = vbW / artW;
+      const scaleY = vbH / artH;
+      const cx = (e.clientX - artLeft) * scaleX;
+      const cy = (e.clientY - artTop) * scaleY;
       const sampleW = (lensSize * scaleX) / zoom;
       const sampleH = (lensSize * scaleY) / zoom;
       const sx = cx - sampleW * 0.5;
       const sy = cy - sampleH * 0.5;
 
-      if (appMode === "ascii") {
-        drawAsciiLens(sx, sy, sampleW, sampleH);
-        return;
-      }
       els.magnifierSvg.setAttribute("viewBox", `${sx.toFixed(2)} ${sy.toFixed(2)} ${sampleW.toFixed(2)} ${sampleH.toFixed(2)}`);
       const splitLine = els.magnifierSvg.querySelector("#magSplitLine");
       if (splitLine) splitLine.setAttribute("stroke-width", ((sampleW / lensSize) * 2).toFixed(2));
@@ -4759,35 +4882,312 @@
        手機直立：畫布在上、控制項在下；拖曳中間把手調整上下比例，雙擊把手切換大／小畫布。 */
     const IS_COARSE = window.matchMedia("(pointer: coarse)").matches;
     const MOBILE_MQ = window.matchMedia("(max-width: 960px)");
+    const stageEl = document.querySelector(".stage");
+    const navHandBtn = $("navHandBtn");
+    const navZoomBtn = $("navZoomBtn");
+    const navZoomOutBtn = $("navZoomOutBtn");
+    const navZoomInBtn = $("navZoomInBtn");
+    const navZoomValBtn = $("navZoomValBtn");
+    const MIN_ZOOM = 0.25, MAX_ZOOM = 16;
+    const AI_ZOOM_STEPS = [0.25, 1/3, 0.5, 2/3, 1, 1.5, 2, 3, 4, 6, 8, 12, 16];
     const view = { z: 1, tx: 0, ty: 0 };
     const tptrs = new Map();
     let tGesture = null, tLastTap = { t: 0, x: 0, y: 0 };
-    function pinchActive() { return !!(tGesture && tGesture.kind === "pinch"); }
+    let navTool = "default"; // "default" | "hand" | "zoom"
+    let spaceHeld = false, altHeld = false;
+    let mousePan = null; // { id, x, y }
+    let scrubZoom = null; // { id, x0, y0, z0, moved }
+
+    function pinchActive() { return !!(tGesture && tGesture.kind === "pinch") || !!mousePan || !!scrubZoom; }
+    function updateNavHud() {
+      if (navZoomValBtn) navZoomValBtn.textContent = `${Math.round(view.z * 100)}%`;
+      if (navHandBtn) navHandBtn.classList.toggle("active", navTool === "hand" || spaceHeld);
+      if (navZoomBtn) navZoomBtn.classList.toggle("active", navTool === "zoom" && !spaceHeld);
+      if (!stageEl) return;
+      const effectiveHand = spaceHeld || navTool === "hand";
+      const effectiveZoom = !effectiveHand && navTool === "zoom";
+      stageEl.classList.toggle("tool-hand", effectiveHand && !mousePan);
+      stageEl.classList.toggle("is-panning", !!mousePan);
+      stageEl.classList.toggle("tool-zoom", effectiveZoom && !altHeld && !scrubZoom);
+      stageEl.classList.toggle("tool-zoom-out", effectiveZoom && altHeld && !scrubZoom);
+      stageEl.classList.toggle("is-scrub-zoom", !!(scrubZoom && scrubZoom.moved));
+    }
+    let viewMetrics = null;
+    function getBaseArtboardSize() {
+      const w = Math.max(1, svgWidth || 960);
+      const h = Math.max(1, svgHeight || 640);
+      if (els.outputSvg.classList.contains("fit-mode")) {
+        const box = stageFitBox();
+        const s = Math.min(1, box.w / w, box.h / h);
+        return { w: w * s, h: h * s };
+      }
+      return { w, h };
+    }
+    function syncSplitVisual() {
+      if (!viewMetrics) return;
+      const { fullW, artL, vx0 } = viewMetrics;
+      const splitLocalX = (compareSplitPct / 100) * fullW + (artL - vx0);
+      els.canvasStageWrap.style.setProperty("--split-x", `${splitLocalX.toFixed(2)}px`);
+    }
+    // 真向量縮放核心：完全不使用 CSS transform: scale()，改以 SVG viewBox + 可視視窗尺寸即時重繪，
+    // 確保縮放到 1600% 依然是原生 Retina 向量銳利字元，不會被 GPU 貼圖模糊化。
     function applyView() {
-      const wrap = els.canvasStageWrap;
-      wrap.style.transform = view.z === 1 && !view.tx && !view.ty ? "" : `translate(${view.tx.toFixed(1)}px, ${view.ty.toFixed(1)}px) scale(${view.z.toFixed(4)})`;
+      if (!stageEl || !els.canvasFrame || !els.outputSvg) return;
+      const sw = stageEl.clientWidth || window.innerWidth;
+      const sh = stageEl.clientHeight || window.innerHeight;
+      const base = getBaseArtboardSize();
+      const fullW = base.w * view.z;
+      const fullH = base.h * view.z;
+      const artL = (sw - fullW) / 2 + view.tx;
+      const artT = (sh - fullH) / 2 + view.ty;
+      const pad = 24;
+      const vx0 = Math.max(-pad, artL);
+      const vy0 = Math.max(-pad, artT);
+      const vx1 = Math.min(sw + pad, artL + fullW);
+      const vy1 = Math.min(sh + pad, artT + fullH);
+      const visW = Math.max(1, vx1 - vx0);
+      const visH = Math.max(1, vy1 - vy0);
+      const svx = ((vx0 - artL) / fullW) * vbW;
+      const svy = ((vy0 - artT) / fullH) * vbH;
+      const svw = (visW / fullW) * vbW;
+      const svh = (visH / fullH) * vbH;
+
+      const fs = getComputedStyle(els.canvasFrame);
+      const px = (v) => parseFloat(v) || 0;
+      const framePadX = px(fs.paddingLeft) + px(fs.borderLeftWidth);
+      const framePadY = px(fs.paddingTop) + px(fs.borderTopWidth);
+
+      els.canvasFrame.style.transform = "";
+      els.canvasFrame.style.left = `${(vx0 - framePadX).toFixed(2)}px`;
+      els.canvasFrame.style.top = `${(vy0 - framePadY).toFixed(2)}px`;
+
+      const svg = els.outputSvg;
+      svg.style.width = `${visW.toFixed(2)}px`;
+      svg.style.height = `${visH.toFixed(2)}px`;
+      svg.style.maxWidth = "none";
+      svg.style.maxHeight = "none";
+      svg.setAttribute("viewBox", `${svx.toFixed(3)} ${svy.toFixed(3)} ${svw.toFixed(3)} ${svh.toFixed(3)}`);
+
+      // 原圖比對畫布與分割線同步對齊虛擬畫板
+      if (els.origCompareCanvas) {
+        els.origCompareCanvas.style.left = `${(artL - vx0).toFixed(2)}px`;
+        els.origCompareCanvas.style.top = `${(artT - vy0).toFixed(2)}px`;
+        els.origCompareCanvas.style.width = `${fullW.toFixed(2)}px`;
+        els.origCompareCanvas.style.height = `${fullH.toFixed(2)}px`;
+      }
+      viewMetrics = { baseW: base.w, baseH: base.h, fullW, fullH, artL, artT, vx0, vy0, visW, visH };
+      syncSplitVisual();
       cachedSvgRect = null;
+      updateNavHud();
     }
     function clampView() {
-      view.z = Math.min(8, Math.max(1, view.z));
-      const wrap = els.canvasStageWrap;
-      const mx = wrap.offsetWidth * (view.z - 1) / 2, my = wrap.offsetHeight * (view.z - 1) / 2;
+      view.z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, view.z));
+      const sw = stageEl ? stageEl.clientWidth : window.innerWidth;
+      const sh = stageEl ? stageEl.clientHeight : window.innerHeight;
+      const base = getBaseArtboardSize();
+      const fw = base.w * view.z;
+      const fh = base.h * view.z;
+      // 如同 Illustrator 畫板：允許自由平移，但至少保留 80px 畫板在視窗內
+      const margin = 80;
+      const mx = Math.max(0, (sw + fw) / 2 - margin);
+      const my = Math.max(0, (sh + fh) / 2 - margin);
       view.tx = Math.min(mx, Math.max(-mx, view.tx));
       view.ty = Math.min(my, Math.max(-my, view.ty));
-      if (view.z <= 1.001) { view.z = 1; view.tx = 0; view.ty = 0; }
     }
     function zoomAt(fx, fy, z2) {
-      const r = els.canvasStageWrap.getBoundingClientRect(), cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
-      const qx = (fx - cx) / view.z, qy = (fy - cy) / view.z;
-      z2 = Math.min(8, Math.max(1, z2));
+      const sr = stageEl.getBoundingClientRect();
+      const mx = fx - sr.left, my = fy - sr.top;
+      const cx = sr.width / 2 + view.tx, cy = sr.height / 2 + view.ty;
+      const qx = (mx - cx) / view.z, qy = (my - cy) / view.z;
+      z2 = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z2));
       view.tx += (view.z - z2) * qx; view.ty += (view.z - z2) * qy; view.z = z2;
       clampView(); applyView();
     }
-    function resetView() { if (view.z !== 1 || view.tx || view.ty) { view.z = 1; view.tx = 0; view.ty = 0; applyView(); } }
+    function stepZoom(dir, fx, fy) {
+      let target = view.z;
+      if (dir > 0) {
+        target = AI_ZOOM_STEPS.find((s) => s > view.z * 1.02) || MAX_ZOOM;
+      } else {
+        for (let i = AI_ZOOM_STEPS.length - 1; i >= 0; i--) {
+          if (AI_ZOOM_STEPS[i] < view.z * 0.98) { target = AI_ZOOM_STEPS[i]; break; }
+        }
+        if (target === view.z) target = MIN_ZOOM;
+      }
+      if (fx == null || fy == null) {
+        const sr = stageEl.getBoundingClientRect();
+        fx = sr.left + sr.width / 2;
+        fy = sr.top + sr.height / 2;
+      }
+      zoomAt(fx, fy, target);
+    }
+    function resetView() {
+      view.z = 1; view.tx = 0; view.ty = 0;
+      applyView();
+    }
+    function fitViewToWindow() {
+      els.outputSvg.classList.add("fit-mode");
+      applyAsciiCanvasSizing();
+      resetView();
+    }
+    function actualSizeView() {
+      els.outputSvg.classList.remove("fit-mode");
+      applyAsciiCanvasSizing();
+      resetView();
+    }
     const tPinch = () => { const [a, b] = [...tptrs.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
     const freeCanvas = () => !els.compareToggle.checked && !els.magnifierToggle.checked;
+    const isTypingTarget = (el) => {
+      if (!el) return false;
+      const tag = el.tagName;
+      if (tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable) return true;
+      if (tag === "INPUT") {
+        const tp = (el.type || "").toLowerCase();
+        return !["checkbox", "radio", "button", "submit", "reset", "range", "color", "file"].includes(tp);
+      }
+      return false;
+    };
 
-    // 在畫框（父層）以捕獲階段攔截，確保比原有的分割線／放大鏡處理器先執行
+    // ===== Adobe Illustrator 風格滾輪：Alt/Option+滾輪縮放、滾輪上下平移、Shift+滾輪左右平移 =====
+    stageEl.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      let dx = e.deltaX, dy = e.deltaY;
+      if (e.deltaMode === 1) { dx *= 16; dy *= 16; }
+      else if (e.deltaMode === 2) { dx *= stageEl.clientWidth; dy *= stageEl.clientHeight; }
+      if (e.altKey || e.ctrlKey) {
+        // Alt/Option + 滾輪 或 觸控板雙指捏合：以游標位置為中心平滑縮放
+        const clamped = Math.max(-180, Math.min(180, dy));
+        const factor = Math.exp(-clamped * (e.ctrlKey ? 0.008 : 0.0022));
+        zoomAt(e.clientX, e.clientY, view.z * factor);
+        if (els.magnifierToggle.checked && magLastEvent && !magRaf) magRaf = requestAnimationFrame(flushMagnifierMove);
+      } else if (e.shiftKey) {
+        // Shift + 滾輪：水平平移畫布
+        const delta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+        view.tx -= delta * 0.85;
+        clampView(); applyView();
+      } else {
+        // 一般滾輪／觸控板雙指滑動：平移畫布
+        view.tx -= dx * 0.85;
+        view.ty -= dy * 0.85;
+        clampView(); applyView();
+      }
+    }, { passive: false });
+
+    // ===== Adobe Illustrator 風格滑鼠操作：空白鍵/中鍵/H 抓手平移、Z 鍵點擊與左右拖曳縮放 (Scrubby Zoom) =====
+    stageEl.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const wantPan = e.button === 1 || (e.button === 0 && (spaceHeld || navTool === "hand"));
+      const wantZoom = e.button === 0 && !spaceHeld && navTool === "zoom";
+      if (!wantPan && !wantZoom) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof stopSplitDrag === "function") stopSplitDrag();
+      magLastEvent = null; els.magnifierLens.hidden = true;
+      if (wantPan) {
+        mousePan = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        stageEl.setPointerCapture(e.pointerId);
+        updateNavHud();
+      } else if (wantZoom) {
+        scrubZoom = { id: e.pointerId, x0: e.clientX, y0: e.clientY, z0: view.z, moved: false };
+        stageEl.setPointerCapture(e.pointerId);
+        updateNavHud();
+      }
+    }, true);
+    stageEl.addEventListener("pointermove", (e) => {
+      if (mousePan && e.pointerId === mousePan.id) {
+        e.stopPropagation();
+        view.tx += e.clientX - mousePan.x;
+        view.ty += e.clientY - mousePan.y;
+        mousePan.x = e.clientX; mousePan.y = e.clientY;
+        clampView(); applyView();
+        return;
+      }
+      if (scrubZoom && e.pointerId === scrubZoom.id) {
+        e.stopPropagation();
+        const dx = e.clientX - scrubZoom.x0;
+        if (!scrubZoom.moved && Math.abs(dx) > 4) { scrubZoom.moved = true; updateNavHud(); }
+        if (scrubZoom.moved) {
+          zoomAt(scrubZoom.x0, scrubZoom.y0, scrubZoom.z0 * Math.exp(dx * 0.008));
+        }
+      }
+    }, true);
+    const endMouseNav = (e) => {
+      if (mousePan && e.pointerId === mousePan.id) {
+        e.stopPropagation();
+        mousePan = null;
+        try { stageEl.releasePointerCapture(e.pointerId); } catch {}
+        updateNavHud();
+        return;
+      }
+      if (scrubZoom && e.pointerId === scrubZoom.id) {
+        e.stopPropagation();
+        const sz = scrubZoom;
+        scrubZoom = null;
+        try { stageEl.releasePointerCapture(e.pointerId); } catch {}
+        if (!sz.moved && e.type === "pointerup") {
+          stepZoom(e.altKey ? -1 : 1, sz.x0, sz.y0);
+        }
+        updateNavHud();
+      }
+    };
+    ["pointerup", "pointercancel"].forEach((ev) => stageEl.addEventListener(ev, endMouseNav, true));
+    // 防止中鍵點擊在 Windows/Linux 觸發瀏覽器自動捲動圖示
+    stageEl.addEventListener("auxclick", (e) => { if (e.button === 1) e.preventDefault(); });
+
+    // ===== Adobe Illustrator 快捷鍵 =====
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Alt") { altHeld = true; updateNavHud(); }
+      if (isTypingTarget(document.activeElement)) {
+        if (e.key === "Escape") document.activeElement.blur();
+        return;
+      }
+      const mod = e.metaKey || e.ctrlKey;
+      if (mod && (e.key === "0" || e.code === "Digit0" || e.code === "Numpad0")) {
+        e.preventDefault(); fitViewToWindow(); showToast("已適應視窗 (Cmd/Ctrl + 0)"); return;
+      }
+      if (mod && (e.key === "1" || e.code === "Digit1" || e.code === "Numpad1")) {
+        e.preventDefault(); actualSizeView(); showToast("實際尺寸 100% (Cmd/Ctrl + 1)"); return;
+      }
+      if (mod && (e.key === "=" || e.key === "+" || e.code === "Equal" || e.code === "NumpadAdd")) {
+        e.preventDefault(); stepZoom(1); return;
+      }
+      if (mod && (e.key === "-" || e.key === "_" || e.code === "Minus" || e.code === "NumpadSubtract")) {
+        e.preventDefault(); stepZoom(-1); return;
+      }
+      if (mod) return;
+      if (e.code === "Space") {
+        if (document.activeElement && document.activeElement.tagName === "BUTTON") document.activeElement.blur();
+        e.preventDefault();
+        if (!spaceHeld) { spaceHeld = true; updateNavHud(); }
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if (k === "h") {
+        navTool = navTool === "hand" ? "default" : "hand";
+        updateNavHud();
+      } else if (k === "z") {
+        navTool = navTool === "zoom" ? "default" : "zoom";
+        updateNavHud();
+      } else if (k === "v" || e.key === "Escape") {
+        if (navTool !== "default") { navTool = "default"; updateNavHud(); }
+      }
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.code === "Space" && spaceHeld) { spaceHeld = false; updateNavHud(); }
+      if (e.key === "Alt" && altHeld) { altHeld = false; updateNavHud(); }
+    });
+    window.addEventListener("blur", () => {
+      if (spaceHeld || altHeld) { spaceHeld = false; altHeld = false; updateNavHud(); }
+    });
+
+    // 左下工具與縮放 HUD 按鈕
+    if (navHandBtn) navHandBtn.addEventListener("click", () => { navTool = navTool === "hand" ? "default" : "hand"; updateNavHud(); });
+    if (navZoomBtn) navZoomBtn.addEventListener("click", () => { navTool = navTool === "zoom" ? "default" : "zoom"; updateNavHud(); });
+    if (navZoomOutBtn) navZoomOutBtn.addEventListener("click", () => stepZoom(-1));
+    if (navZoomInBtn) navZoomInBtn.addEventListener("click", () => stepZoom(1));
+    if (navZoomValBtn) navZoomValBtn.addEventListener("click", fitViewToWindow);
+    updateNavHud();
+
+    // 在畫框（父層）以捕獲階段攔截觸控手勢，確保比原有的分割線／放大鏡處理器先執行
     els.canvasFrame.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse") return;
       tptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now() });
@@ -4815,7 +5215,7 @@
         return;
       }
       if (!tGesture.moved && Math.hypot(p.x - p.x0, p.y - p.y0) > 10) tGesture.moved = true;
-      if (tGesture.moved && view.z > 1 && freeCanvas()) {
+      if (tGesture.moved && freeCanvas()) {
         view.tx += p.x - px; view.ty += p.y - py; clampView(); applyView();
       }
     }, true);
@@ -4834,7 +5234,7 @@
       const now = performance.now();
       if (now - tLastTap.t < 300 && Math.hypot(e.clientX - tLastTap.x, e.clientY - tLastTap.y) < 32) {
         tLastTap.t = 0;
-        if (view.z > 1.001) resetView(); else zoomAt(e.clientX, e.clientY, 2.5);
+        if (Math.abs(view.z - 1) > 0.05) resetView(); else zoomAt(e.clientX, e.clientY, 2.5);
       } else tLastTap = { t: now, x: e.clientX, y: e.clientY };
     };
     ["pointerup", "pointercancel"].forEach((ev) => els.canvasFrame.addEventListener(ev, tEnd, true));
